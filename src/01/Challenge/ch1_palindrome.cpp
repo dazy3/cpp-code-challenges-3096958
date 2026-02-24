@@ -15,8 +15,15 @@
 bool is_palindrome(std::string str){
 
     // Write your code here
-
-    return false;
+    std::transform(str.begin(), str.end(), str.begin(), tolower);
+    size_t str_len = str.length();
+    for (size_t i = 0; i <= str_len/2; ++i)
+    {
+        std::cout << "Comparing " << str[i] << " vs " << str[str_len-1-i] << "\n";
+        if ( str[i] != str[str_len-1-i])
+            return false;
+    }
+    return true;
 }
 
 // Main function

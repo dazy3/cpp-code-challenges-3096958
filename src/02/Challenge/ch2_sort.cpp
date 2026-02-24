@@ -17,6 +17,29 @@
 bool sort_array(int *arr, int n){
 
     // Write your code here
+    if (arr == NULL || n < 2)
+        return false;
+
+    int temp = -1;
+    bool sorted = false;
+    while (!sorted)
+    {
+        sorted = true;
+        for (size_t i = 0; i < n-1; i++)
+        {
+            if (arr[i] > arr[i+1])
+            {
+                temp = arr [i+1];
+                arr[i+1] = arr[i];
+                arr[i] = temp;
+                sorted = false;
+            }
+            std:: cout << "Iteration #" << i << ": ";
+            for (int j = 0; j < n; j++)
+                std::cout << arr[j] << " ";
+            std::cout << std::endl;
+        }
+    }
 
     return false;
 }

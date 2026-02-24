@@ -15,7 +15,17 @@ int main(){
     std::cout << "Enter a positive integer: " << std::flush;
     std::cin >> n;
 
+    if (n < 0)
+    {
+        std::cerr << "Input < 0" << std::endl;
+        return -1;
+    }
+
     // Write your code here
+    if (n % 3 == 0)
+        std::cout << "Fizz";
+    if (n % 5 == 0)
+        std::cout << "Buzz";
     
     std::cout << std::endl << std::flush;
     return 0;

@@ -39,7 +39,14 @@ void make_move(char game[][3], char mark){
     #ifdef TWO_PLAYERS
     ask_for_move(game,mark);
     #else
-    
+    if (game[1][1] == ' ')
+    {
+        game[1][1] = mark;
+    }
+    else if ()
+    {
+        
+    }
     // Write your code here and comment out the definition of TWO_PLAYERS above
 
     #endif
@@ -58,6 +65,33 @@ void make_move(char game[][3], char mark){
 char game_state(char game[][3]){
 
     // Write your code here
+    // Check for horizontal and vertical
+    for (int i =0; i < 3; i++)
+    {
+        // for (int j =0; j < 3; j++)
+        // {
+        //     std::cout << game[i][j] << " ";
+        // }
+        // std::cout << std::endl;
+        if (game[i][0] != ' ')
+        {
+            if (game[i][0] == game[i][1] && game[i][0] == game[i][2])
+                return game[i][0];
+        }
+        if (game[0][i] != ' ')
+        {
+            if (game[0][i] == game[1][i] && game[0][i] == game[2][i])
+                return game[0][i];
+        }
+    }
+
+    const auto& middle = game[1][1];
+    if (middle != ' ')
+    {
+        if (( middle == game[0][0] && middle == game [2][2] ) 
+        || ( middle == game[0][2] && middle == game [2][0] ))
+            return middle;
+    }
 
     return 'a';
 }

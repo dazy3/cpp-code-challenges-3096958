@@ -16,9 +16,15 @@
 // Returns: n!, the last calculated factorial.
 int print_factorials(int n){
     
+    if (n <= 0)
+        return 0;
+    int result = 1;
     // Write your code here
+    if (n > 1)
+        result = print_factorials(n-1) * n;
 
-    return 0;
+    std::cout << n << ": " << result << std::endl;
+    return result;
 }
 
 // Main function

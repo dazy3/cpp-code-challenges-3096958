@@ -21,15 +21,49 @@
 bool is_bitonic(const std::vector<int> &v){
     
     // Write your code here
+    bool asc = true;
+    size_t start = 0;
+    int last = v[start];
+    for (int i = 0; i < v.size()-1 ; i++)
+    {
+        if (v[i+1] < v[i])
+        {
+            last = v[i+1];
+            start = i+1;
+        }
+        else
+            break;
+    }
+    std::cout << "Start [" << start << "]: " << last << std::endl; 
+    for (int i = start == v.size()-1? 0 : start+1;
+            i != start;
+            i == v.size()-1? i=0 : ++i
+        )
+    {
+        if (asc)
+        {
+            std::cout << "Expecting " << v[i] << " > " << last << std::endl;
+            if ( v[i] < last)
+                asc = false;
+            last = v[i];
+        }
+        else
+        {
+            std::cout << "Expecting " << v[i] << " < " << last << std::endl;
+            if ( v[i] > last)
+                return false;
+            last = v[i];
+        }
+    }
 
-    return false;
+    return true;
 }
 
 // Main function
 int main(){
     // Uncomment one of these lines and make sure you get the result at the right. 
     
-    std::vector<int> myvec = {1, 2, 5, 4, 3};  // Yes
+    // std::vector<int> myvec = {1, 2, 5, 4, 3};  // Yes
     // std::vector<int> myvec = {1, 1, 1, 1, 1};  // Yes
     // std::vector<int> myvec = {3, 4, 5, 2, 2};  // Yes
     // std::vector<int> myvec = {3, 4, 5, 2, 4};  // No
@@ -39,7 +73,7 @@ int main(){
     // std::vector<int> myvec = {5, 4, 3, 2, 1};  // Yes
     // std::vector<int> myvec = {5, 4, 3, 2, 6};  // Yes
     // std::vector<int> myvec = {5, 4, 6, 5, 4};  // No
-    // std::vector<int> myvec = {5, 4, 6, 5, 5};  // Yes
+    std::vector<int> myvec = {5, 4, 6, 5, 5};  // Yes
 
     std::cout << (is_bitonic(myvec) == true ? "Yes, it is bitonic." : "No, it is not bitonic.");
     std::cout << std::endl << std::endl << std::flush;
